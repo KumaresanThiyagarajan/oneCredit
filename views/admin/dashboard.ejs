@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StatueStore</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="/" style="color: white; text-decoration: none;">StatueStore Admin</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/admin/dashboard">Dashboard</a></li>
+            </ul>
+            <div class="user-info">
+                <% if (user.profilePicture) { %>
+                    <img src="<%= user.profilePicture %>" alt="<%= user.name %>" class="user-avatar">
+                <% } %>
+                <span>Welcome, <%= user.name %></span>
+                <a href="/auth/logout" class="btn btn-primary">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <%- include('../partials/flash-messages') %>
+        
+        <div class="admin-header">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your statue store products and view statistics</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number"><%= stats.total %></div>
+                    <div class="stat-label">Total Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><%= stats.inStock %></div>
+                    <div class="stat-label">In Stock</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><%= stats.featured %></div>
+                    <div class="stat-label">Featured</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <h2>Quick Actions</h2>
+                <a href="/admin/products/add" class="btn btn-success">Add New Product</a>
+            </div>
+
+            <!-- Products Management -->
+            <div class="product-management">
+                <div style="padding: 1.5rem; background: #f8f9fa; border-bottom: 1px solid #e9ecef;">
+                    <h2 style="margin: 0;">Products Management</h2>
+                </div>
+                
+                <% if (products && products.length > 0) { %>
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% products.forEach(product => { %>
+                                <tr>
+                                    <td>
+                                        <% if (product.images && product.images.length > 0) { %>
+                                            <img src="<%= product.images[0] %>" alt="<%= product.name %>" class="product-thumbnail">
+                                        <% } else { %>
+                                            <div class="product-thumbnail" style="background: #f8f9fa; display: flex; align-items: center; justify-content: center; color: #6c757d; font-size: 0.8rem;">
+                                                No Image
+                                            </div>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <strong><%= product.name %></strong>
+                                        <% if (product.featured) { %>
+                                            <span class="featured-badge" style="position: static; margin-left: 0.5rem;">Featured</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= product.category %></td>
+                                    <td>$<%= product.price.toFixed(2) %></td>
+                                    <td>
+                                        <% if (product.inStock) { %>
+                                            <span style="color: #28a745; font-weight: bold;">In Stock</span>
+                                        <% } else { %>
+                                            <span style="color: #dc3545; font-weight: bold;">Out of Stock</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <a href="/admin/products/edit/<%= product._id %>" class="btn btn-primary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; margin: 0.2rem;">Edit</a>
+                                        <form action="/admin/products/<%= product._id %>?_method=DELETE" method="POST" style="display: inline-block;">
+                                            <button type="submit" class="btn btn-danger" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; margin: 0.2rem;" onclick="return confirm('Are you sure you want to delete this product?')">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <div style="text-align: center; padding: 3rem; color: #6c757d;">
+                        <h3>No Products Added Yet</h3>
+                        <p>Get started by adding your first product to the store.</p>
+                        <a href="/admin/products/add" class="btn btn-success">Add Your First Product</a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background: #2c3e50; color: white; text-align: center; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2024 StatueStore. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

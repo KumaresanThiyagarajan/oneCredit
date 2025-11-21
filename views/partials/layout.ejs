@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Statue Store - Premium Statues & Sculptures' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="/" style="color: white; text-decoration: none;">StatueStore</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <% if (user && user.isAdmin) { %>
+                    <li><a href="/admin/dashboard">Admin Dashboard</a></li>
+                <% } %>
+            </ul>
+            <div class="user-info">
+                <% if (user) { %>
+                    <% if (user.profilePicture) { %>
+                        <img src="<%= user.profilePicture %>" alt="<%= user.name %>" class="user-avatar">
+                    <% } %>
+                    <span>Welcome, <%= user.name %></span>
+                    <a href="/auth/logout" class="btn btn-primary">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn btn-primary">Login</a>
+                <% } %>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <%- include('flash-messages') %>
+        <%- body %>
+    </main>
+
+    <footer style="background: #2c3e50; color: white; text-align: center; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2024 StatueStore. All rights reserved.</p>
+            <p>Premium statues and sculptures for collectors and enthusiasts.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
